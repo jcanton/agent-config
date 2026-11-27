@@ -1,58 +1,45 @@
 {
-  "syncClaudeAiSkills": false,
-  "attribution": {
-    "commit": "🤖 Written by an agent on behalf of @jcanton",
-    "pr": "🤖 Written by an agent on behalf of @jcanton"
-  },
-  "includeCoAuthoredBy": false,
-  "permissions": {
-    "allow": [
-      "Bash(gh pr merge:*)",
-      "Bash(git tag:*)",
-      "Bash(git push --tags:*)",
-      "Bash(git push origin --tags:*)"
-    ],
-    "defaultMode": "auto"
-  },
-  "model": "opus[1m]",
-  "bashOutputMaxChars": 60000,
-  "statusLine": {
-    "type": "command",
-    "command": "~/.claude/statusline.sh"
-  },
-  "enabledPlugins": {
-    "superpowers@claude-plugins-official": true,
-    "code-modernization@claude-plugins-official": true
-  },
-  "outputStyle": "Concise",
-  "maxProseWidth": 100,
-  "effortLevel": "xhigh",
-  "modelSettings": {
-    "claude-opus-5": {
-      "effortLevel": "high"
+    "syncClaudeAiSkills": false,
+    "attribution": {
+        "commit": "🤖 Written by an agent on behalf of @jcanton",
+        "pr": "🤖 Written by an agent on behalf of @jcanton"
     },
-    "claude-fable-5-1": {
-      "effortLevel": "xhigh"
+    "includeCoAuthoredBy": false,
+    "permissions": {
+        "allow": [
+            "Bash(gh pr merge:*)",
+            "Bash(git tag:*)",
+            "Bash(git push --tags:*)",
+            "Bash(git push origin --tags:*)"
+        ],
+        "defaultMode": "auto"
     },
-    "claude-opus-5-5": {
-      "effortLevel": "high"
-    }
-  },
-  "skipWorkflowUsageWarning": true,
-  "theme": "auto",
-  "agentPushNotifEnabled": true,
-  "hooks": {
-    "PostToolUse": [
-      {
-        "matcher": "Write",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "jq -r 'select(.tool_response.type == \"create\") | .tool_input.file_path | select(test(\"\\\\.mdx?$\"))' | { read -r f && command -v prettier >/dev/null && prettier --write --log-level warn \"$f\"; } 2>/dev/null || true",
-            "timeout": 30
-          }
-        ]
-      }
-    ]
-  }
+    "model": "opus",
+    "bashOutputMaxChars": 60000,
+    "statusLine": {
+        "type": "command",
+        "command": "~/.claude/statusline.sh"
+    },
+    "enabledPlugins": {
+        "superpowers@claude-plugins-official": true,
+        "code-modernization@claude-plugins-official": true
+    },
+    "outputStyle": "Concise",
+    "maxProseWidth": 100,
+    "effortLevel": "xhigh",
+    "modelSettings": {
+        "claude-opus-5": {
+            "effortLevel": "high"
+        },
+        "claude-fable-5-1": {
+            "effortLevel": "xhigh"
+        },
+        "claude-opus-5-5": {
+            "effortLevel": "high"
+        }
+    },
+    "skipWorkflowUsageWarning": true,
+    "theme": "auto",
+    "remoteControlAtStartup": true,
+    "agentPushNotifEnabled": true
 }
