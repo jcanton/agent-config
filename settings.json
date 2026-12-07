@@ -41,5 +41,19 @@
     "skipWorkflowUsageWarning": true,
     "theme": "auto",
     "remoteControlAtStartup": true,
-    "agentPushNotifEnabled": true
+    "agentPushNotifEnabled": true,
+    "hooks": {
+        "PostToolUse": [
+            {
+                "matcher": "Write",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "jq -r 'select(.tool_response.type == \"create\") | .tool_input.file_path | select(test(\"\\\\.mdx?$\"))' | { read -r f && command -v prettier >/dev/null && prettier --write --log-level warn \"$f\"; } 2>/dev/null || true",
+                        "timeout": 30
+                    }
+                ]
+            }
+        ]
+    }
 }
