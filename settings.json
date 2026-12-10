@@ -14,7 +14,7 @@
         ],
         "defaultMode": "auto"
     },
-    "model": "opus",
+    "model": "opus[1m]",
     "bashOutputMaxChars": 60000,
     "statusLine": {
         "type": "command",
